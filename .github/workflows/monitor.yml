@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: monitor-vagas
@@ -31,7 +32,7 @@ jobs:
           SGA_SENHA: ${{ secrets.SGA_SENHA }}
           EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
           EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
-          MODO_TESTE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          MODO_TESTE: "0"
         run: xvfb-run -a python monitor_nuvem.py
       - name: Guardar estado
         if: always()
@@ -40,10 +41,8 @@ jobs:
           git config user.email "monitor-bot@users.noreply.github.com"
           git add estado.json || true
           git commit -m "estado" && git push || echo "sem mudancas"
-      - name: Print do erro
+      - name: Iniciar a proxima rodada
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: print-erro
-          path: erro_rodada.png
-          if-no-files-found: ignore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run monitor.yml --ref ${{ github.ref_name }}
