@@ -15,7 +15,8 @@ DISCIPLINAS = [
     "GESTÃO DE OPERAÇÕES",
     "DECISION MAKING AND NEGOTIATION",
     "LLM: PROMPTS AND APPLICATIONS",
-    "ANPEC - MATEMÁTICA",
+    "NEUROENGENHARIA: DO NEURÔNIO AO SINAL",
+    "SUPPLY CHAIN DISCOVER PROGRAM",
 ]
 
 # Intervalo entre verificações, em segundos (com uma pequena variação aleatória).
