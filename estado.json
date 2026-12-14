@@ -1,10 +1,8 @@
 {
   "com_vaga": [
-    "ANPEC - MATEMÁTICA",
-    "GESTÃO DE OPERAÇÕES",
-    "LLM: PROMPTS AND APPLICATIONS"
+    "ANPEC - MATEMÁTICA"
   ],
-  "erros_seguidos": 3,
+  "erros_seguidos": 0,
   "avisou_erro": false,
   "teste_enviado": true
 }
